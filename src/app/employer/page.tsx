@@ -18,7 +18,6 @@ import {
 } from '@/components/ui/card';
 import { useAuth } from '@/context/auth-provider';
 import { useToast } from '@/hooks/use-toast';
-import { getStudentById, getJobById } from '@/lib/mock-data';
 import type { Application, Job, User } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Check, X, Star } from 'lucide-react';
@@ -35,7 +34,7 @@ function getAiSuggestionScore(student: User, job: Job): number {
 }
 
 export default function EmployerDashboardPage() {
-  const { user, jobs, applications, updateApplicationStatus } = useAuth();
+  const { user, jobs, applications, updateApplicationStatus, getStudentById, getJobById } = useAuth();
   const { toast } = useToast();
 
   const employerJobs = useMemo(() => {
@@ -57,7 +56,7 @@ export default function EmployerDashboardPage() {
         return { ...app, student, job };
       })
        .filter((app): app is Exclude<typeof app, null> & { student: User, job: Job } => !!app.student && !!app.job);
-  }, [applications, employerJobs, user]);
+  }, [applications, employerJobs, user, getStudentById, getJobById]);
 
 
   if (!user) return null;

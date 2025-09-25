@@ -1,8 +1,9 @@
+
 'use client';
 
 import type { User, Role, Job, Application } from '@/lib/types';
 import {
-  users as mockUsers,
+  users as initialUsers,
   jobs as initialJobs,
   applications as initialApplications,
 } from '@/lib/mock-data';
@@ -29,6 +30,7 @@ interface AuthContextType {
   ) => Promise<boolean>;
   logout: () => void;
   // Data management
+  users: User[];
   jobs: Job[];
   applications: Application[];
   addJob: (job: Job) => void;
@@ -37,6 +39,9 @@ interface AuthContextType {
     appId: string,
     status: Application['status']
   ) => void;
+  getStudentById: (studentId: string) => User | undefined;
+  getJobById: (jobId: string) => Job | undefined;
+  getCompanyByEmployerId: (employerId: string) => string;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -68,6 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
+  const [users, setUsers] = useState<User[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [applications, setApplications] = useState<Application[]>([]);
 
@@ -80,10 +86,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(false);
     
     // Initialize data
+    setUsers(getFromStorage<User[]>('yuvasetu-users', initialUsers));
     setJobs(getFromStorage<Job[]>('yuvasetu-jobs', initialJobs));
     setApplications(getFromStorage<Application[]>('yuvasetu-applications', initialApplications));
 
   }, []);
+  
+  const getStudentById = (studentId: string) => {
+    return users.find(u => u.role === 'student' && u.id === studentId);
+  }
+
+  const getJobById = (jobId: string) => {
+      return jobs.find(j => j.id === jobId);
+  }
+
+  const getCompanyByEmployerId = (employerId: string) => {
+      const employer = users.find(u => u.id === employerId);
+      return employer?.company || 'Unknown Company';
+  }
 
   const addJob = (job: Job) => {
     setJobs(prevJobs => {
@@ -127,7 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const login = async (email: string, password: string): Promise<boolean> => {
-    const foundUser = mockUsers.find(
+    const foundUser = users.find(
       (u) => u.email === email && u.password === password
     );
     if (foundUser) {
@@ -147,7 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     password: string,
     role: Role
   ): Promise<boolean> => {
-    const existingUser = mockUsers.find((u) => u.email === email);
+    const existingUser = users.find((u) => u.email === email);
     if (existingUser) {
       return false; // User already exists
     }
@@ -162,9 +182,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ...(role === 'student' && { skills: [] }),
       ...(role === 'employer' && { company: `${name}'s Company` }),
     };
-
-    // This is mock data handling. In a real app, you'd post to your backend.
-    mockUsers.push(newUser);
+    
+    const updatedUsers = [...users, newUser];
+    setUsers(updatedUsers);
+    setToStorage('yuvasetu-users', updatedUsers);
 
     const userToStore = { ...newUser };
     delete userToStore.password;
@@ -177,9 +198,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setUser(null);
     localStorage.removeItem('yuvasetu-user');
-    // Optional: Clear job/app data on logout if desired
-    // localStorage.removeItem('yuvasetu-jobs');
-    // localStorage.removeItem('yuvasetu-applications');
     router.push('/');
   };
 
@@ -192,11 +210,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         signup,
         logout,
+        users,
         jobs,
         applications,
         addJob,
         addApplication,
         updateApplicationStatus,
+        getStudentById,
+        getJobById,
+        getCompanyByEmployerId,
       }}
     >
       {children}

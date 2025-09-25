@@ -7,10 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  getJobById,
-  getCompanyByEmployerId,
-} from '@/lib/mock-data';
 import type { Application, Job } from '@/lib/types';
 import { useAuth } from '@/context/auth-provider';
 import { Badge } from '@/components/ui/badge';
@@ -28,7 +24,7 @@ import { cn } from '@/lib/utils';
 import { useMemo } from 'react';
 
 export default function StudentDashboardPage() {
-  const { user, jobs, applications, addApplication } = useAuth();
+  const { user, jobs, applications, addApplication, getJobById, getCompanyByEmployerId } = useAuth();
   const { toast } = useToast();
 
   const studentApplications = useMemo(() => {

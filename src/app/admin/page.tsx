@@ -18,11 +18,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  getJobById,
-  getStudentById,
-  getCompanyByEmployerId,
-} from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -56,7 +51,7 @@ function SubmitButton() {
 }
 
 export default function AdminDashboardPage() {
-    const { applications } = useAuth();
+    const { applications, getStudentById, getJobById, getCompanyByEmployerId } = useAuth();
     const [currentRuleset, setCurrentRuleset] = useState(
       'score = (matching_skills / required_skills); suggestion_threshold = 0.5;'
     );

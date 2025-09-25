@@ -109,22 +109,3 @@ export const applications: Application[] = [
     status: 'rejected',
   },
 ];
-
-export function getEmployerByJobId(jobId: string) {
-    const job = jobs.find(j => j.id === jobId);
-    if (!job) return null;
-    return users.find(u => u.id === job.employerId);
-}
-
-export function getStudentById(studentId: string) {
-    return users.find(u => u.role === 'student' && u.id === studentId);
-}
-
-export function getJobById(jobId: string) {
-    return jobs.find(j => j.id === jobId);
-}
-
-export function getCompanyByEmployerId(employerId: string) {
-    const employer = users.find(u => u.id === employerId);
-    return employer?.company || 'Unknown Company';
-}
