@@ -69,6 +69,10 @@ export default function SignUpForm() {
                 <RadioGroupItem value="employer" id="role-employer" />
                 <Label htmlFor="role-employer">Employer</Label>
               </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="admin" id="role-admin" />
+                <Label htmlFor="role-admin">Admin</Label>
+              </div>
             </RadioGroup>
           </div>
           <div className="space-y-2">
