@@ -16,6 +16,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
+  signup: (name: string, email: string, password: string, role: Role) => Promise<boolean>;
   logout: () => void;
 }
 
@@ -40,6 +41,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const redirectToDashboard = (user: User) => {
+    switch (user.role) {
+      case 'student':
+        router.push('/student');
+        break;
+      case 'employer':
+        router.push('/employer');
+        break;
+      case 'admin':
+        router.push('/admin');
+        break;
+      default:
+        router.push('/');
+    }
+  };
+
   const login = async (email: string, password: string): Promise<boolean> => {
     const foundUser = users.find(
       (u) => u.email === email && u.password === password
@@ -49,25 +66,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       delete userToStore.password;
       setUser(userToStore);
       localStorage.setItem('yuvasetu-user', JSON.stringify(userToStore));
-      
-      // Redirect to role-specific dashboard
-      switch(userToStore.role) {
-        case 'student':
-          router.push('/student');
-          break;
-        case 'employer':
-          router.push('/employer');
-          break;
-        case 'admin':
-          router.push('/admin');
-          break;
-        default:
-          router.push('/');
-      }
-
+      redirectToDashboard(userToStore);
       return true;
     }
     return false;
+  };
+  
+  const signup = async (name: string, email: string, password: string, role: Role): Promise<boolean> => {
+    const existingUser = users.find((u) => u.email === email);
+    if (existingUser) {
+      return false; // User already exists
+    }
+
+    const newUser: User = {
+      id: `${role}-${Date.now()}`,
+      name,
+      email,
+      password, // In a real app, you'd hash this
+      role,
+      avatarUrl: `https://picsum.photos/seed/${Date.now()}/100/100`,
+      ...(role === 'student' && { skills: [] }),
+      ...(role === 'employer' && { company: `${name}'s Company` }),
+    };
+    
+    // This is mock data handling. In a real app, you'd post to your backend.
+    users.push(newUser);
+
+    const userToStore = { ...newUser };
+    delete userToStore.password;
+    setUser(userToStore);
+    localStorage.setItem('yuvasetu-user', JSON.stringify(userToStore));
+    redirectToDashboard(userToStore);
+    return true;
   };
 
   const logout = () => {
@@ -78,7 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, isLoading, login, logout }}
+      value={{ user, isAuthenticated: !!user, isLoading, login, signup, logout }}
     >
       {children}
     </AuthContext.Provider>

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
+import { Briefcase, Wand2, Users } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -17,7 +18,7 @@ export default function LandingPage() {
             <Link href="/login">Sign In</Link>
           </Button>
           <Button asChild>
-            <Link href="/login">
+            <Link href="/signup">
               Sign Up <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
@@ -34,7 +35,7 @@ export default function LandingPage() {
         </p>
         <div className="mt-10 flex items-center gap-4">
           <Button size="lg" asChild>
-            <Link href="/login">Get Started for Free</Link>
+            <Link href="/signup">Get Started for Free</Link>
           </Button>
           <Button size="lg" variant="outline" asChild>
             <Link href="#">Learn More</Link>
@@ -86,4 +87,3 @@ export default function LandingPage() {
     </main>
   );
 }
-import { Briefcase, Wand2, Users } from 'lucide-react';

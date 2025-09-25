@@ -20,11 +20,12 @@ export default function LoginPage() {
           </p>
         </div>
         <AuthForm />
-         <p className="text-center text-sm text-muted-foreground">
-            <Link href="/" className="hover:text-primary">
-              &larr; Back to Home
-            </Link>
-          </p>
+        <p className="text-center text-sm text-muted-foreground">
+          Don't have an account?{' '}
+          <Link href="/signup" className="font-semibold text-primary hover:underline">
+            Sign Up
+          </Link>
+        </p>
       </div>
     </main>
   );
