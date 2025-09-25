@@ -21,11 +21,14 @@ import {
   Star,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import ApplyJobDialog from '@/components/apply-job-dialog';
 
 export default function StudentDashboardPage() {
   const { user, jobs, applications, addApplication, getJobById, getCompanyByEmployerId } = useAuth();
   const { toast } = useToast();
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+
 
   const studentApplications = useMemo(() => {
       if (!user) return [];
@@ -41,21 +44,23 @@ export default function StudentDashboardPage() {
 
   if (!user) return null;
 
-  const handleApply = (jobId: string) => {
+  const handleApplySubmit = (jobId: string, coverLetter: string) => {
     const job = jobs.find(j => j.id === jobId);
-    if (!job) return;
+    if (!job || !user) return;
 
     const newApplication: Application = {
       id: `app-${Date.now()}`,
       jobId,
       studentId: user.id,
       status: 'applied',
+      coverLetter,
     };
     addApplication(newApplication);
     toast({
       title: 'Application Sent!',
       description: `You have successfully applied for the ${job.title} position.`,
     });
+    setSelectedJob(null);
   };
 
   const statusIcons = {
@@ -74,6 +79,15 @@ export default function StudentDashboardPage() {
 
 
   return (
+    <>
+    {selectedJob && (
+        <ApplyJobDialog 
+            job={selectedJob}
+            open={!!selectedJob}
+            onOpenChange={(isOpen) => !isOpen && setSelectedJob(null)}
+            onSubmit={handleApplySubmit}
+        />
+    )}
     <div className="container mx-auto grid gap-8 lg:grid-cols-3">
       <div className="lg:col-span-2">
         <Card>
@@ -104,7 +118,7 @@ export default function StudentDashboardPage() {
                       </div>
                       <Button
                         size="sm"
-                        onClick={() => handleApply(job.id)}
+                        onClick={() => setSelectedJob(job)}
                         className="bg-accent text-accent-foreground hover:bg-accent/80"
                       >
                         Apply
@@ -178,5 +192,6 @@ export default function StudentDashboardPage() {
         </Card>
       </div>
     </div>
+    </>
   );
 }

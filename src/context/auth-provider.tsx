@@ -29,6 +29,7 @@ interface AuthContextType {
     role: Role
   ) => Promise<boolean>;
   logout: () => void;
+  updateUser: (user: User) => Promise<void>;
   // Data management
   users: User[];
   jobs: Job[];
@@ -109,6 +110,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(false);
 
   }, []);
+
+  const updateUser = async (updatedUser: User) => {
+      setUsers(prev => {
+          const newUsers = prev.map(u => u.id === updatedUser.id ? updatedUser : u);
+          setToStorage('yuvasetu-users', newUsers);
+          return newUsers;
+      });
+      if (user && user.id === updatedUser.id) {
+          const userToStore = { ...updatedUser };
+          delete userToStore.password;
+          setUser(userToStore);
+          setToStorage('yuvasetu-user', userToStore);
+      }
+  };
   
   const getStudentById = (studentId: string) => {
     return users.find(u => u.role === 'student' && u.id === studentId);
@@ -197,7 +212,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password, // In a real app, you'd hash this
       role,
       avatarUrl: `https://picsum.photos/seed/${Date.now()}/100/100`,
-      ...(role === 'student' && { skills: [] }),
+      ...(role === 'student' && { skills: [], bio: '', portfolio: '' }),
       ...(role === 'employer' && { company: `${name}'s Company` }),
     };
     
@@ -228,6 +243,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         signup,
         logout,
+        updateUser,
         users,
         jobs,
         applications,

@@ -19,6 +19,7 @@ export function MainNav({ role, isMobile = false }: MainNavProps) {
         return [
           { href: '/student', label: 'Dashboard' },
           { href: '/student/roadmap', label: 'Roadmap' },
+          { href: '/student/profile', label: 'Profile' },
         ];
       case 'employer':
         return [

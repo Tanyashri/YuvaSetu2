@@ -34,10 +34,15 @@ function getAiSuggestionScore(student: User, job: Job): number {
   return matchingSkills.length / job.requiredSkills.length;
 }
 
+type ApplicantInfo = {
+    student: User;
+    application: Application;
+}
+
 export default function EmployerDashboardPage() {
   const { user, jobs, applications, updateApplicationStatus, getStudentById, getJobById } = useAuth();
   const { toast } = useToast();
-  const [selectedStudent, setSelectedStudent] = useState<User | null>(null);
+  const [selectedApplicant, setSelectedApplicant] = useState<ApplicantInfo | null>(null);
 
   const employerJobs = useMemo(() => {
     if (!user) return [];
@@ -77,13 +82,14 @@ export default function EmployerDashboardPage() {
 
   return (
     <div className="container mx-auto grid gap-8">
-       {selectedStudent && (
+       {selectedApplicant && (
         <StudentProfileDialog
-          student={selectedStudent}
-          open={!!selectedStudent}
+          student={selectedApplicant.student}
+          application={selectedApplicant.application}
+          open={!!selectedApplicant}
           onOpenChange={(isOpen) => {
             if (!isOpen) {
-              setSelectedStudent(null);
+              setSelectedApplicant(null);
             }
           }}
         />
@@ -140,7 +146,7 @@ export default function EmployerDashboardPage() {
                      <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => setSelectedStudent(app.student)}
+                        onClick={() => setSelectedApplicant({student: app.student, application: app})}
                       >
                         <Eye className="mr-2 h-4 w-4" />
                         View
@@ -259,7 +265,7 @@ export default function EmployerDashboardPage() {
                                     variant="outline"
                                     size="icon"
                                     className="h-9 w-9"
-                                    onClick={() => setSelectedStudent(app.student)}
+                                    onClick={() => setSelectedApplicant({student: app.student, application: app})}
                                 >
                                     <Eye className="h-4 w-4" />
                                 </Button>

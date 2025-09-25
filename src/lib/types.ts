@@ -8,7 +8,10 @@ export type User = {
   role: Role;
   avatarUrl: string;
   company?: string; // For employers
-  skills?: string[]; // For students
+  // For students
+  skills?: string[]; 
+  bio?: string;
+  portfolio?: string;
 };
 
 export type Job = {
@@ -31,4 +34,5 @@ export type Application = {
   studentId: string;
   status: ApplicationStatus;
   aiSuggestionScore?: number;
+  coverLetter?: string;
 };

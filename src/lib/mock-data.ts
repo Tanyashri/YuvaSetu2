@@ -9,6 +9,8 @@ export const users: User[] = [
     role: 'student',
     avatarUrl: 'https://picsum.photos/seed/101/100/100',
     skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Node.js'],
+    bio: 'Passionate computer science student with a focus on full-stack web development. Eager to apply my skills in a real-world setting.',
+    portfolio: 'https://aaravsharma.dev',
   },
   {
     id: 'student-2',
@@ -18,6 +20,8 @@ export const users: User[] = [
     role: 'student',
     avatarUrl: 'https://picsum.photos/seed/102/100/100',
     skills: ['Python', 'Data Analysis', 'Pandas', 'SQL', 'Machine Learning'],
+    bio: 'Data science enthusiast with a knack for finding stories in datasets. Proficient in Python and its data science libraries.',
+    portfolio: 'https://priyapatel.io',
   },
   {
     id: 'student-3',
@@ -27,6 +31,8 @@ export const users: User[] = [
     role: 'student',
     avatarUrl: 'https://picsum.photos/seed/103/100/100',
     skills: ['JavaScript', 'HTML', 'CSS', 'Figma'],
+    bio: 'Creative frontend developer and UI/UX aspirant. I love building beautiful and intuitive user interfaces.',
+    portfolio: 'https://rohan-designs.com',
   },
   {
     id: 'employer-1',
@@ -89,23 +95,27 @@ export const applications: Application[] = [
     jobId: 'job-1',
     studentId: 'student-1',
     status: 'applied',
+    coverLetter: "I'm very interested in this frontend developer role and believe my React and Next.js skills would be a great asset to your team.",
   },
   {
     id: 'app-2',
     jobId: 'job-2',
     studentId: 'student-2',
     status: 'shortlisted',
+    coverLetter: "As a data science student, I've been working extensively with Python and SQL. This data analyst position aligns perfectly with my career goals.",
   },
     {
     id: 'app-3',
     jobId: 'job-3',
     studentId: 'student-3',
     status: 'applied',
+    coverLetter: 'I am passionate about creating user-centric designs and have strong skills in Figma. I am excited about the opportunity to contribute to your team.',
   },
     {
     id: 'app-4',
     jobId: 'job-1',
     studentId: 'student-3',
     status: 'rejected',
+    coverLetter: "While my main focus has been on design, I have a solid foundation in HTML, CSS, and JavaScript, and I'm eager to grow my frontend development skills.",
   },
 ];
