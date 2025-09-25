@@ -20,8 +20,9 @@ import { useAuth } from '@/context/auth-provider';
 import { useToast } from '@/hooks/use-toast';
 import type { Application, Job, User } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Check, X, Star } from 'lucide-react';
-import { useMemo } from 'react';
+import { Check, X, Star, Eye } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import StudentProfileDialog from '@/components/student-profile-dialog';
 
 const AI_SUGGESTION_THRESHOLD = 0.5;
 
@@ -36,6 +37,7 @@ function getAiSuggestionScore(student: User, job: Job): number {
 export default function EmployerDashboardPage() {
   const { user, jobs, applications, updateApplicationStatus, getStudentById, getJobById } = useAuth();
   const { toast } = useToast();
+  const [selectedStudent, setSelectedStudent] = useState<User | null>(null);
 
   const employerJobs = useMemo(() => {
     if (!user) return [];
@@ -75,6 +77,17 @@ export default function EmployerDashboardPage() {
 
   return (
     <div className="container mx-auto grid gap-8">
+       {selectedStudent && (
+        <StudentProfileDialog
+          student={selectedStudent}
+          open={!!selectedStudent}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) {
+              setSelectedStudent(null);
+            }
+          }}
+        />
+      )}
       <Card>
         <CardHeader>
           <CardTitle className="font-headline flex items-center gap-2 text-2xl">
@@ -102,7 +115,7 @@ export default function EmployerDashboardPage() {
                           .join('')}
                       </AvatarFallback>
                     </Avatar>
-                    <div>
+                    <div className="flex-1">
                       <p className="font-semibold">{app.student.name}</p>
                       <p className="text-sm text-muted-foreground">{app.job.title}</p>
                        <div className="mt-2 flex flex-wrap gap-1">
@@ -124,6 +137,14 @@ export default function EmployerDashboardPage() {
                         ))}
                       </div>
                     </div>
+                     <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSelectedStudent(app.student)}
+                      >
+                        <Eye className="mr-2 h-4 w-4" />
+                        View
+                      </Button>
                 </CardContent>
               </Card>
             ))}
@@ -233,7 +254,15 @@ export default function EmployerDashboardPage() {
                                   ))}
                                 </div>
                               </div>
-                              <div className="flex gap-2">
+                              <div className="flex items-center gap-2">
+                                 <Button
+                                    variant="outline"
+                                    size="icon"
+                                    className="h-9 w-9"
+                                    onClick={() => setSelectedStudent(app.student)}
+                                >
+                                    <Eye className="h-4 w-4" />
+                                </Button>
                                 {app.status === 'applied' ||
                                 app.status === 'suggested' ? (
                                   <>
