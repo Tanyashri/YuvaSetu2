@@ -47,14 +47,14 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Helper functions for localStorage
-const getFromStorage = <T>(key: string, fallback: T): T => {
-  if (typeof window === 'undefined') return fallback;
+const getFromStorage = <T>(key: string): T | null => {
+  if (typeof window === 'undefined') return null;
   try {
     const item = window.localStorage.getItem(key);
-    return item ? JSON.parse(item) : fallback;
+    return item ? JSON.parse(item) : null;
   } catch (error) {
     console.error(`Error reading ${key} from localStorage`, error);
-    return fallback;
+    return null;
   }
 };
 
@@ -79,16 +79,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Initialize auth
-    const storedUser = getFromStorage<User | null>('yuvasetu-user', null);
+    const storedUser = getFromStorage<User | null>('yuvasetu-user');
     if (storedUser) {
       setUser(storedUser);
     }
-    setIsLoading(false);
     
-    // Initialize data
-    setUsers(getFromStorage<User[]>('yuvasetu-users', initialUsers));
-    setJobs(getFromStorage<Job[]>('yuvasetu-jobs', initialJobs));
-    setApplications(getFromStorage<Application[]>('yuvasetu-applications', initialApplications));
+    // Initialize data: Check if data exists in localStorage, if not, initialize from mock files.
+    let storedUsers = getFromStorage<User[]>('yuvasetu-users');
+    let storedJobs = getFromStorage<Job[]>('yuvasetu-jobs');
+    let storedApplications = getFromStorage<Application[]>('yuvasetu-applications');
+
+    if (!storedUsers) {
+      storedUsers = initialUsers;
+      setToStorage('yuvasetu-users', storedUsers);
+    }
+    if (!storedJobs) {
+      storedJobs = initialJobs;
+      setToStorage('yuvasetu-jobs', storedJobs);
+    }
+    if (!storedApplications) {
+      storedApplications = initialApplications;
+      setToStorage('yuvasetu-applications', storedApplications);
+    }
+
+    setUsers(storedUsers);
+    setJobs(storedJobs);
+    setApplications(storedApplications);
+
+    setIsLoading(false);
 
   }, []);
   
@@ -198,7 +216,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setUser(null);
     localStorage.removeItem('yuvasetu-user');
-    router.push('/');
+    router.push('/login');
   };
 
   return (
