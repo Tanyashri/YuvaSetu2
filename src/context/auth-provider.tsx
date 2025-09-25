@@ -1,13 +1,18 @@
 'use client';
 
-import type { User, Role } from '@/lib/types';
-import { users } from '@/lib/mock-data';
+import type { User, Role, Job, Application } from '@/lib/types';
+import {
+  users as mockUsers,
+  jobs as initialJobs,
+  applications as initialApplications,
+} from '@/lib/mock-data';
 import {
   createContext,
   useState,
   useContext,
   useEffect,
   ReactNode,
+  useCallback,
 } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -16,30 +21,94 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
-  signup: (name: string, email: string, password: string, role: Role) => Promise<boolean>;
+  signup: (
+    name: string,
+    email: string,
+    password: string,
+    role: Role
+  ) => Promise<boolean>;
   logout: () => void;
+  // Data management
+  jobs: Job[];
+  applications: Application[];
+  addJob: (job: Job) => void;
+  addApplication: (application: Application) => void;
+  updateApplicationStatus: (
+    appId: string,
+    status: Application['status']
+  ) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// Helper functions for localStorage
+const getFromStorage = <T>(key: string, fallback: T): T => {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const item = window.localStorage.getItem(key);
+    return item ? JSON.parse(item) : fallback;
+  } catch (error) {
+    console.error(`Error reading ${key} from localStorage`, error);
+    return fallback;
+  }
+};
+
+const setToStorage = <T>(key: string, value: T) => {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.error(`Error writing ${key} to localStorage`, error);
+  }
+};
+
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [applications, setApplications] = useState<Application[]>([]);
+
   useEffect(() => {
-    try {
-      const storedUser = localStorage.getItem('yuvasetu-user');
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      }
-    } catch (error) {
-      console.error('Failed to parse user from localStorage', error);
-      localStorage.removeItem('yuvasetu-user');
-    } finally {
-      setIsLoading(false);
+    // Initialize auth
+    const storedUser = getFromStorage<User | null>('yuvasetu-user', null);
+    if (storedUser) {
+      setUser(storedUser);
     }
+    setIsLoading(false);
+    
+    // Initialize data
+    setJobs(getFromStorage<Job[]>('yuvasetu-jobs', initialJobs));
+    setApplications(getFromStorage<Application[]>('yuvasetu-applications', initialApplications));
+
   }, []);
+
+  const addJob = (job: Job) => {
+    setJobs(prevJobs => {
+      const newJobs = [job, ...prevJobs];
+      setToStorage('yuvasetu-jobs', newJobs);
+      return newJobs;
+    });
+  };
+
+  const addApplication = (application: Application) => {
+    setApplications(prev => {
+      const newApps = [...prev, application];
+      setToStorage('yuvasetu-applications', newApps);
+      return newApps;
+    });
+  };
+
+  const updateApplicationStatus = (appId: string, status: Application['status']) => {
+    setApplications(prev => {
+        const newApps = prev.map(app => app.id === appId ? { ...app, status } : app);
+        setToStorage('yuvasetu-applications', newApps);
+        return newApps;
+    });
+  };
+
 
   const redirectToDashboard = (user: User) => {
     switch (user.role) {
@@ -58,22 +127,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const login = async (email: string, password: string): Promise<boolean> => {
-    const foundUser = users.find(
+    const foundUser = mockUsers.find(
       (u) => u.email === email && u.password === password
     );
     if (foundUser) {
       const userToStore = { ...foundUser };
       delete userToStore.password;
       setUser(userToStore);
-      localStorage.setItem('yuvasetu-user', JSON.stringify(userToStore));
+      setToStorage('yuvasetu-user', userToStore);
       redirectToDashboard(userToStore);
       return true;
     }
     return false;
   };
-  
-  const signup = async (name: string, email: string, password: string, role: Role): Promise<boolean> => {
-    const existingUser = users.find((u) => u.email === email);
+
+  const signup = async (
+    name: string,
+    email: string,
+    password: string,
+    role: Role
+  ): Promise<boolean> => {
+    const existingUser = mockUsers.find((u) => u.email === email);
     if (existingUser) {
       return false; // User already exists
     }
@@ -88,14 +162,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ...(role === 'student' && { skills: [] }),
       ...(role === 'employer' && { company: `${name}'s Company` }),
     };
-    
+
     // This is mock data handling. In a real app, you'd post to your backend.
-    users.push(newUser);
+    mockUsers.push(newUser);
 
     const userToStore = { ...newUser };
     delete userToStore.password;
     setUser(userToStore);
-    localStorage.setItem('yuvasetu-user', JSON.stringify(userToStore));
+    setToStorage('yuvasetu-user', userToStore);
     redirectToDashboard(userToStore);
     return true;
   };
@@ -103,12 +177,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setUser(null);
     localStorage.removeItem('yuvasetu-user');
+    // Optional: Clear job/app data on logout if desired
+    // localStorage.removeItem('yuvasetu-jobs');
+    // localStorage.removeItem('yuvasetu-applications');
     router.push('/');
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, isLoading, login, signup, logout }}
+      value={{
+        user,
+        isAuthenticated: !!user,
+        isLoading,
+        login,
+        signup,
+        logout,
+        jobs,
+        applications,
+        addJob,
+        addApplication,
+        updateApplicationStatus,
+      }}
     >
       {children}
     </AuthContext.Provider>

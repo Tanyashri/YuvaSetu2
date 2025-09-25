@@ -19,7 +19,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import {
-  applications,
   getJobById,
   getStudentById,
   getCompanyByEmployerId,
@@ -34,6 +33,7 @@ import { Loader2, Sparkles, Bot } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import type { Application } from '@/lib/types';
+import { useAuth } from '@/context/auth-provider';
 
 
 function SubmitButton() {
@@ -56,6 +56,7 @@ function SubmitButton() {
 }
 
 export default function AdminDashboardPage() {
+    const { applications } = useAuth();
     const [currentRuleset, setCurrentRuleset] = useState(
       'score = (matching_skills / required_skills); suggestion_threshold = 0.5;'
     );

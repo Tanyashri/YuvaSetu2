@@ -19,14 +19,11 @@ import {
 import { useAuth } from '@/context/auth-provider';
 import { useToast } from '@/hooks/use-toast';
 import {
-  applications as mockApplications,
   users as mockUsers,
-  jobs as mockJobs,
 } from '@/lib/mock-data';
 import type { Application, Job, User } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Check, X } from 'lucide-react';
-import { useState } from 'react';
 
 const AI_SUGGESTION_THRESHOLD = 0.5;
 
@@ -39,23 +36,18 @@ function getAiSuggestionScore(student: User, job: Job): number {
 }
 
 export default function EmployerDashboardPage() {
-  const { user } = useAuth();
+  const { user, jobs, applications, updateApplicationStatus } = useAuth();
   const { toast } = useToast();
-  const [applications, setApplications] =
-    useState<Application[]>(mockApplications);
 
   if (!user) return null;
 
-  const employerJobs = mockJobs.filter((job) => job.employerId === user.id);
+  const employerJobs = jobs.filter((job) => job.employerId === user.id);
 
   const handleApplicationStatus = (
     appId: string,
     newStatus: 'shortlisted' | 'rejected'
   ) => {
-    // In a real app, this would be a server action
-    setApplications((prev) =>
-      prev.map((app) => (app.id === appId ? { ...app, status: newStatus } : app))
-    );
+    updateApplicationStatus(appId, newStatus);
     toast({
       title: `Candidate ${newStatus}`,
       description: 'The applicant status has been updated.',

@@ -1,7 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useFormState, useFormStatus } from 'react-dom';
 import { postJobAction } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,8 +16,10 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Loader2, Briefcase } from 'lucide-react';
 import { useAuth } from '@/context/auth-provider';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import type { Job } from '@/lib/types';
+import { useRouter } from 'next/navigation';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -40,20 +41,48 @@ function SubmitButton() {
 }
 
 export default function PostJobPage() {
-  const { user } = useAuth();
-  const initialState = { message: null, errors: null };
-  const [state, dispatch] = useActionState(postJobAction, initialState);
+  const { user, addJob } = useAuth();
   const { toast } = useToast();
+  const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
 
-  useEffect(() => {
-    if (state?.message && state.message !== 'Success') {
-      toast({
-        title: 'Error Posting Job',
-        description: state.message,
-        variant: 'destructive',
-      });
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!user) return;
+
+    const formData = new FormData(event.currentTarget);
+    const title = formData.get('title') as string;
+    const description = formData.get('description') as string;
+    const requiredSkills = formData.get('requiredSkills') as string;
+
+    // Basic validation
+    if (!title || !description || !requiredSkills) {
+        toast({
+            title: "Validation Error",
+            description: "Please fill out all fields.",
+            variant: "destructive",
+        });
+        return;
     }
-  }, [state, toast]);
+
+    const newJob: Job = {
+        id: `job-${Date.now()}`,
+        title,
+        description,
+        employerId: user.id,
+        requiredSkills: requiredSkills.split(',').map(skill => skill.trim()),
+    };
+
+    addJob(newJob);
+    
+    toast({
+        title: "Internship Posted!",
+        description: "Your new internship is now live for students to apply.",
+    });
+    
+    formRef.current?.reset();
+    router.push('/employer');
+  };
 
   if (!user) {
     return null; // Or a loading spinner
@@ -61,7 +90,7 @@ export default function PostJobPage() {
 
   return (
     <div className="container mx-auto max-w-2xl">
-      <form action={dispatch}>
+      <form ref={formRef} onSubmit={handleSubmit}>
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">
@@ -82,11 +111,6 @@ export default function PostJobPage() {
                 placeholder="e.g., Software Engineering Intern"
                 required
               />
-              {state?.errors?.title && (
-                <p className="text-sm text-destructive">
-                  {state.errors.title[0]}
-                </p>
-              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="description">Description</Label>
@@ -97,11 +121,6 @@ export default function PostJobPage() {
                 required
                 className="min-h-[120px]"
               />
-              {state?.errors?.description && (
-                <p className="text-sm text-destructive">
-                  {state.errors.description[0]}
-                </p>
-              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="requiredSkills">Required Skills</Label>
@@ -114,11 +133,6 @@ export default function PostJobPage() {
               <p className="text-xs text-muted-foreground">
                 Enter skills separated by commas.
               </p>
-              {state?.errors?.requiredSkills && (
-                <p className="text-sm text-destructive">
-                  {state.errors.requiredSkills[0]}
-                </p>
-              )}
             </div>
           </CardContent>
           <CardFooter className="flex justify-end">

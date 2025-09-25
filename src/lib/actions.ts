@@ -2,17 +2,14 @@
 
 import {
   generateUpskillingRoadmap,
-  GenerateUpskillingRoadmapInput,
 } from '@/ai/flows/generate-upskilling-roadmap';
 import {
   adjustAIRulesetBasedOnAdminFeedback,
-  AdjustAIRulesetBasedOnAdminFeedbackInput,
 } from '@/ai/flows/adjust-ai-ruleset-based-on-admin-feedback';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
-import { jobs } from '@/lib/mock-data';
-import type { Job } from './types';
 import { redirect } from 'next/navigation';
+import type { Job } from './types';
 
 
 const roadmapSchema = z.object({
@@ -95,6 +92,7 @@ const postJobSchema = z.object({
     employerId: z.string(),
 });
 
+// This action is now a placeholder. The logic is handled on the client-side with localStorage.
 export async function postJobAction(prevState: any, formData: FormData) {
     const validatedFields = postJobSchema.safeParse({
         title: formData.get('title'),
@@ -109,25 +107,10 @@ export async function postJobAction(prevState: any, formData: FormData) {
         errors: validatedFields.error.flatten().fieldErrors,
         };
     }
-
-    const { title, description, requiredSkills, employerId } = validatedFields.data;
-
-    const newJob: Job = {
-        id: `job-${Date.now()}`,
-        title,
-        description,
-        employerId,
-        requiredSkills: requiredSkills.split(',').map(skill => skill.trim()),
-    };
-
-    // In a real app, you'd save this to a database.
-    // For this prototype, we're pushing to the mock data array.
-    jobs.unshift(newJob);
-
-    // Revalidate paths to show the new job
-    revalidatePath('/student');
-    revalidatePath('/employer');
     
-    // Redirect back to the employer dashboard after successful submission
+    // The actual data handling is now in the AuthProvider.
+    // We can still revalidate and redirect here.
+    revalidatePath('/employer');
+    revalidatePath('/student');
     redirect('/employer');
 }

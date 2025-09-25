@@ -8,8 +8,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
-  applications as mockApplications,
-  jobs as mockJobs,
   getJobById,
   getCompanyByEmployerId,
 } from '@/lib/mock-data';
@@ -18,7 +16,6 @@ import { useAuth } from '@/context/auth-provider';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
 import {
   FileText,
   Briefcase,
@@ -28,32 +25,40 @@ import {
   Star,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useMemo } from 'react';
 
 export default function StudentDashboardPage() {
-  const { user } = useAuth();
+  const { user, jobs, applications, addApplication } = useAuth();
   const { toast } = useToast();
-  const [applications, setApplications] = useState<Application[]>(mockApplications);
+
+  const studentApplications = useMemo(() => {
+      if (!user) return [];
+      return applications.filter((app) => app.studentId === user.id);
+  }, [applications, user]);
+
+  const availableJobs = useMemo(() => {
+    if (!user) return [];
+    const appliedJobIds = studentApplications.map((app) => app.jobId);
+    return jobs.filter((job) => !appliedJobIds.includes(job.id));
+  }, [jobs, studentApplications, user]);
+
 
   if (!user) return null;
 
-  const studentApplications = applications.filter(
-    (app) => app.studentId === user.id
-  );
-  const appliedJobIds = studentApplications.map((app) => app.jobId);
-  const availableJobs = mockJobs.filter((job) => !appliedJobIds.includes(job.id));
-
   const handleApply = (jobId: string) => {
-    // In a real app, this would be a server action
+    const job = jobs.find(j => j.id === jobId);
+    if (!job) return;
+
     const newApplication: Application = {
       id: `app-${Date.now()}`,
       jobId,
       studentId: user.id,
       status: 'applied',
     };
-    setApplications((prev) => [...prev, newApplication]);
+    addApplication(newApplication);
     toast({
       title: 'Application Sent!',
-      description: `You have successfully applied for the ${getJobById(jobId)?.title} position.`,
+      description: `You have successfully applied for the ${job.title} position.`,
     });
   };
 
