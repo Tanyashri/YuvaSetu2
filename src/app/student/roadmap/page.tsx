@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import { generateRoadmapAction } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import {
@@ -40,7 +40,7 @@ function SubmitButton() {
 
 export default function RoadmapGeneratorPage() {
   const initialState = { message: null, errors: null, roadmap: null };
-  const [state, dispatch] = useFormState(generateRoadmapAction, initialState);
+  const [state, dispatch] = useActionState(generateRoadmapAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {

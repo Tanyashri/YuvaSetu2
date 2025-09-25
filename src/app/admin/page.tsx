@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import {
   Card,
   CardContent,
@@ -61,7 +61,7 @@ export default function AdminDashboardPage() {
     const { toast } = useToast();
 
     const initialState = { message: null, errors: null, adjustedRuleset: null };
-    const [state, dispatch] = useFormState(adjustRulesetAction, initialState);
+    const [state, dispatch] = useActionState(adjustRulesetAction, initialState);
     
     useEffect(() => {
         if (state.adjustedRuleset) {
