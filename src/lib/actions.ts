@@ -122,7 +122,6 @@ export async function postJobAction(prevState: any, formData: FormData) {
 
     // In a real app, you'd save this to a database.
     // For this prototype, we're pushing to the mock data array.
-    // This change will persist for the lifetime of the server instance.
     jobs.unshift(newJob);
 
     // Revalidate paths to show the new job
