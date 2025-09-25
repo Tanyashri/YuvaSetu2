@@ -101,7 +101,7 @@ export function useRequireAuth(requiredRole: Role) {
   useEffect(() => {
     if (!auth.isLoading) {
       if (!auth.user || auth.user.role !== requiredRole) {
-        router.replace(`/?redirect=${pathname}`);
+        router.replace(`/login?redirect=${pathname}`);
       }
     }
   }, [auth.isLoading, auth.user, requiredRole, router, pathname]);
