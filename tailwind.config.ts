@@ -14,6 +14,20 @@ export default {
         headline: ['var(--font-space-grotesk)', 'sans-serif'],
         code: ['monospace'],
       },
+      typography: ({ theme }) => ({
+        DEFAULT: {
+          css: {
+            'a': {
+              color: theme('colors.primary.DEFAULT'),
+              textDecoration: 'underline',
+              transition: 'font-size 0.2s ease-in-out',
+              '&:hover': {
+                fontSize: '1.05em',
+              },
+            },
+          },
+        },
+      }),
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
@@ -95,5 +109,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
 } satisfies Config;
