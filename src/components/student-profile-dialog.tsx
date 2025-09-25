@@ -10,8 +10,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import type { User, Application } from '@/lib/types';
-import { Mail, Briefcase, Link as LinkIcon, FileText, File, Github, Linkedin } from 'lucide-react';
-import Link from 'next/link';
+import { Mail, Briefcase, FileText, File, Github, Linkedin, User as UserIcon } from 'lucide-react';
 
 interface StudentProfileDialogProps {
   student: User;
@@ -72,7 +71,9 @@ export default function StudentProfileDialog({
         <div className="grid gap-6 py-4">
             {student.bio && (
                  <div>
-                    <h3 className="font-semibold mb-2 text-base">Bio</h3>
+                    <h3 className="font-semibold flex items-center gap-2 mb-2 text-base">
+                        <UserIcon className="h-5 w-5" /> Bio
+                    </h3>
                     <p className="text-sm text-muted-foreground">{student.bio}</p>
                 </div>
             )}
