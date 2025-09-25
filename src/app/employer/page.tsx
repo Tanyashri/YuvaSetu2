@@ -18,10 +18,11 @@ import {
 } from '@/components/ui/card';
 import { useAuth } from '@/context/auth-provider';
 import { useToast } from '@/hooks/use-toast';
-import { getStudentById } from '@/lib/mock-data';
+import { getStudentById, getJobById } from '@/lib/mock-data';
 import type { Application, Job, User } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Check, X } from 'lucide-react';
+import { Check, X, Star } from 'lucide-react';
+import { useMemo } from 'react';
 
 const AI_SUGGESTION_THRESHOLD = 0.5;
 
@@ -37,9 +38,30 @@ export default function EmployerDashboardPage() {
   const { user, jobs, applications, updateApplicationStatus } = useAuth();
   const { toast } = useToast();
 
+  const employerJobs = useMemo(() => {
+    if (!user) return [];
+    return jobs.filter((job) => job.employerId === user.id);
+  }, [jobs, user]);
+
+  const shortlistedApplications = useMemo(() => {
+    if (!user) return [];
+    const employerJobIds = employerJobs.map(job => job.id);
+    return applications
+      .filter(
+        (app) =>
+          employerJobIds.includes(app.jobId) && app.status === 'shortlisted'
+      )
+      .map((app) => {
+        const student = getStudentById(app.studentId);
+        const job = getJobById(app.jobId);
+        return { ...app, student, job };
+      })
+       .filter((app): app is Exclude<typeof app, null> & { student: User, job: Job } => !!app.student && !!app.job);
+  }, [applications, employerJobs, user]);
+
+
   if (!user) return null;
 
-  const employerJobs = jobs.filter((job) => job.employerId === user.id);
 
   const handleApplicationStatus = (
     appId: string,
@@ -53,7 +75,68 @@ export default function EmployerDashboardPage() {
   };
 
   return (
-    <div className="container mx-auto">
+    <div className="container mx-auto grid gap-8">
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-headline flex items-center gap-2 text-2xl">
+            <Star className="text-yellow-500" /> Shortlisted Candidates
+          </CardTitle>
+          <CardDescription>
+            A centralized view of top applicants you have shortlisted.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {shortlistedApplications.length > 0 ? (
+            <div className="grid gap-4 md:grid-cols-2">
+            {shortlistedApplications.map((app) => (
+              <Card key={app.id} className="bg-green-50/30">
+                <CardContent className="flex items-center gap-4 p-4">
+                   <Avatar className="h-12 w-12">
+                      <AvatarImage
+                        src={app.student.avatarUrl}
+                        alt={app.student.name}
+                      />
+                      <AvatarFallback>
+                        {app.student.name
+                          .split(' ')
+                          .map((n) => n[0])
+                          .join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-semibold">{app.student.name}</p>
+                      <p className="text-sm text-muted-foreground">{app.job.title}</p>
+                       <div className="mt-2 flex flex-wrap gap-1">
+                        {app.student.skills?.map((skill) => (
+                          <Badge
+                            key={skill}
+                            variant={
+                              app.job.requiredSkills.includes(skill)
+                                ? 'default'
+                                : 'secondary'
+                            }
+                            className={cn(
+                              app.job.requiredSkills.includes(skill) &&
+                                'bg-accent text-accent-foreground'
+                            )}
+                          >
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                </CardContent>
+              </Card>
+            ))}
+            </div>
+          ) : (
+             <p className="py-4 text-center text-muted-foreground">
+                No candidates have been shortlisted yet.
+            </p>
+          )}
+        </CardContent>
+      </Card>
+      
       <Card>
         <CardHeader>
           <CardTitle className="font-headline text-2xl">
