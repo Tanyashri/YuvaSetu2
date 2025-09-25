@@ -156,7 +156,11 @@ export default function EmployerDashboardPage() {
                     const student = getStudentById(app.studentId);
                     if (!student) return null;
                     const score = getAiSuggestionScore(student, job);
-                    return { ...app, student, score };
+                    const newStatus = score >= AI_SUGGESTION_THRESHOLD && app.status === 'applied' ? 'suggested' : app.status;
+                    if (newStatus === 'suggested') {
+                      updateApplicationStatus(app.id, 'suggested');
+                    }
+                    return { ...app, student, score, status: newStatus };
                   })
                   .filter((app): app is Exclude<typeof app, null> => app !== null)
                   .sort((a, b) => b.score - a.score);
@@ -202,7 +206,7 @@ export default function EmployerDashboardPage() {
                                   <p className="font-semibold">
                                     {app.student.name}
                                   </p>
-                                  {app.score >= AI_SUGGESTION_THRESHOLD && (
+                                  {app.status === 'suggested' && (
                                     <Badge className="bg-primary/20 text-primary hover:bg-primary/30 border-primary/30">
                                       ✨ AI Suggested
                                     </Badge>
