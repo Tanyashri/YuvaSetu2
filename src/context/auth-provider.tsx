@@ -212,7 +212,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password, // In a real app, you'd hash this
       role,
       avatarUrl: `https://picsum.photos/seed/${Date.now()}/100/100`,
-      ...(role === 'student' && { skills: [], bio: '', portfolio: '' }),
+      ...(role === 'student' && { skills: [], bio: '', linkedinUrl: '', githubUrl: '', resumeUrl: '' }),
       ...(role === 'employer' && { company: `${name}'s Company` }),
     };
     

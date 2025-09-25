@@ -9,9 +9,11 @@ export type User = {
   avatarUrl: string;
   company?: string; // For employers
   // For students
-  skills?: string[]; 
+  skills?: string[];
   bio?: string;
-  portfolio?: string;
+  linkedinUrl?: string;
+  githubUrl?: string;
+  resumeUrl?: string;
 };
 
 export type Job = {

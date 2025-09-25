@@ -10,7 +10,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import type { User, Application } from '@/lib/types';
-import { Mail, Briefcase, Link as LinkIcon, FileText } from 'lucide-react';
+import { Mail, Briefcase, Link as LinkIcon, FileText, File, Github, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
 interface StudentProfileDialogProps {
@@ -32,8 +32,8 @@ export default function StudentProfileDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <div className="flex items-center gap-4">
-            <Avatar className="h-20 w-20">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <Avatar className="h-24 w-24">
               <AvatarImage src={student.avatarUrl} alt={student.name} />
               <AvatarFallback>
                 {student.name
@@ -46,31 +46,40 @@ export default function StudentProfileDialog({
               <DialogTitle className="font-headline text-2xl">
                 {student.name}
               </DialogTitle>
-              <DialogDescription className="flex items-center gap-2">
+              <DialogDescription className="flex items-center justify-center gap-2">
                 <Mail className="h-4 w-4" /> {student.email}
               </DialogDescription>
-               {student.portfolio && (
-                <DialogDescription className="flex items-center gap-2">
-                    <LinkIcon className="h-4 w-4" />
-                    <a href={student.portfolio} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                        Portfolio
-                    </a>
-                </DialogDescription>
-              )}
             </div>
+             <div className="flex items-center gap-4 text-muted-foreground">
+                {student.linkedinUrl && (
+                    <a href={student.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary hover:underline">
+                        <Linkedin className="h-4 w-4" /> LinkedIn
+                    </a>
+                )}
+                 {student.githubUrl && (
+                    <a href={student.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary hover:underline">
+                        <Github className="h-4 w-4" /> GitHub
+                    </a>
+                )}
+                 {student.resumeUrl && (
+                    <a href={student.resumeUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-primary hover:underline">
+                        <File className="h-4 w-4" /> Resume
+                    </a>
+                )}
+              </div>
           </div>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="grid gap-6 py-4">
             {student.bio && (
                  <div>
-                    <h3 className="font-semibold mb-2">Bio</h3>
+                    <h3 className="font-semibold mb-2 text-base">Bio</h3>
                     <p className="text-sm text-muted-foreground">{student.bio}</p>
                 </div>
             )}
             
             {application?.coverLetter && (
                  <div>
-                    <h3 className="font-semibold flex items-center gap-2 mb-2">
+                    <h3 className="font-semibold flex items-center gap-2 mb-2 text-base">
                         <FileText className="h-5 w-5" /> Cover Letter
                     </h3>
                     <p className="text-sm text-muted-foreground bg-muted/50 p-3 rounded-md border">{application.coverLetter}</p>
@@ -78,7 +87,7 @@ export default function StudentProfileDialog({
             )}
 
           <div>
-            <h3 className="font-semibold flex items-center gap-2 mb-2">
+            <h3 className="font-semibold flex items-center gap-2 mb-3 text-base">
                 <Briefcase className="h-5 w-5" /> Skills
             </h3>
             <div className="flex flex-wrap gap-2">

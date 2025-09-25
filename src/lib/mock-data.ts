@@ -10,7 +10,9 @@ export const users: User[] = [
     avatarUrl: 'https://picsum.photos/seed/101/100/100',
     skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Node.js'],
     bio: 'Passionate computer science student with a focus on full-stack web development. Eager to apply my skills in a real-world setting.',
-    portfolio: 'https://aaravsharma.dev',
+    linkedinUrl: 'https://linkedin.com/in/aaravsharma',
+    githubUrl: 'https://github.com/aaravsharma',
+    resumeUrl: 'https://aaravsharma.dev/resume.pdf',
   },
   {
     id: 'student-2',
@@ -21,7 +23,9 @@ export const users: User[] = [
     avatarUrl: 'https://picsum.photos/seed/102/100/100',
     skills: ['Python', 'Data Analysis', 'Pandas', 'SQL', 'Machine Learning'],
     bio: 'Data science enthusiast with a knack for finding stories in datasets. Proficient in Python and its data science libraries.',
-    portfolio: 'https://priyapatel.io',
+    linkedinUrl: 'https://linkedin.com/in/priyapatel',
+    githubUrl: 'https://github.com/priyapatel',
+    resumeUrl: 'https://priyapatel.io/resume.pdf',
   },
   {
     id: 'student-3',
@@ -32,7 +36,9 @@ export const users: User[] = [
     avatarUrl: 'https://picsum.photos/seed/103/100/100',
     skills: ['JavaScript', 'HTML', 'CSS', 'Figma'],
     bio: 'Creative frontend developer and UI/UX aspirant. I love building beautiful and intuitive user interfaces.',
-    portfolio: 'https://rohan-designs.com',
+    linkedinUrl: 'https://linkedin.com/in/rohangupta',
+    githubUrl: 'https://github.com/rohangupta',
+    resumeUrl: 'https://rohan-designs.com/resume.pdf',
   },
   {
     id: 'employer-1',
