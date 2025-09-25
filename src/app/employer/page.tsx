@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -21,7 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { Application, Job, User } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Check, X, Star, Eye } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import StudentProfileDialog from '@/components/student-profile-dialog';
 
 const AI_SUGGESTION_THRESHOLD = 0.5;
@@ -48,6 +49,27 @@ export default function EmployerDashboardPage() {
     if (!user) return [];
     return jobs.filter((job) => job.employerId === user.id);
   }, [jobs, user]);
+
+  // Effect to automatically update status to 'suggested'
+  useEffect(() => {
+    const appsToUpdate: { id: string; status: 'suggested' }[] = [];
+    applications.forEach(app => {
+      const job = getJobById(app.jobId);
+      const student = getStudentById(app.studentId);
+      if (app.status === 'applied' && job && student) {
+        const score = getAiSuggestionScore(student, job);
+        if (score >= AI_SUGGESTION_THRESHOLD) {
+          appsToUpdate.push({ id: app.id, status: 'suggested' });
+        }
+      }
+    });
+
+    if (appsToUpdate.length > 0) {
+        appsToUpdate.forEach(update => updateApplicationStatus(update.id, update.status));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [applications, jobs, user]); // Rerun when data changes
+
 
   const shortlistedApplications = useMemo(() => {
     if (!user) return [];
@@ -182,13 +204,9 @@ export default function EmployerDashboardPage() {
                     const student = getStudentById(app.studentId);
                     if (!student) return null;
                     const score = getAiSuggestionScore(student, job);
-                    const newStatus = score >= AI_SUGGESTION_THRESHOLD && app.status === 'applied' ? 'suggested' : app.status;
-                    if (newStatus === 'suggested') {
-                      updateApplicationStatus(app.id, 'suggested');
-                    }
-                    return { ...app, student, score, status: newStatus };
+                    return { ...app, student, score };
                   })
-                  .filter((app): app is Exclude<typeof app, null> => app !== null)
+                  .filter((app): app is Exclude<typeof app, null> & {student: User} => app !== null)
                   .sort((a, b) => b.score - a.score);
 
                 return (
