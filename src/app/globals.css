@@ -8,30 +8,30 @@ body {
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 215 25% 30%;
-    --card: 210 40% 98%;
-    --card-foreground: 215 25% 30%;
-    --popover: 210 40% 98%;
-    --popover-foreground: 215 25% 30%;
-    --primary: 205 90% 55%; /* Icy Blue */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 90%; /* Light Blue-Gray */
-    --secondary-foreground: 215 25% 30%;
-    --muted: 210 40% 94%;
+    --background: 40 50% 96%; /* Cream */
+    --foreground: 215 25% 25%;
+    --card: 40 50% 96%;
+    --card-foreground: 215 25% 25%;
+    --popover: 40 50% 96%;
+    --popover-foreground: 215 25% 25%;
+    --primary: 175 70% 40%; /* Teal */
+    --primary-foreground: 175 30% 98%;
+    --secondary: 175 20% 90%; 
+    --secondary-foreground: 175 25% 30%;
+    --muted: 40 30% 92%;
     --muted-foreground: 215 20% 65%;
-    --accent: 195 85% 60%; /* Lighter Icy Blue */
-    --accent-foreground: 215 25% 30%;
+    --accent: 340 80% 65%; /* Pink */
+    --accent-foreground: 340 25% 20%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 20% 98%;
-    --border: 210 30% 85%;
-    --input: 210 30% 85%;
-    --ring: 205 90% 55%; /* Icy Blue */
-    --chart-1: 205 90% 55%;
-    --chart-2: 205 70% 65%;
-    --chart-3: 205 50% 75%;
-    --chart-4: 210 40% 80%;
-    --chart-5: 215 30% 85%;
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 175 70% 40%; /* Teal */
+    --chart-1: 175 70% 40%;
+    --chart-2: 340 80% 70%;
+    --chart-3: 175 50% 60%;
+    --chart-4: 340 60% 80%;
+    --chart-5: 175 30% 80%;
     --radius: 0.5rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -44,29 +44,29 @@ body {
   }
   .dark {
     --background: 215 30% 15%;
-    --foreground: 210 40% 95%;
+    --foreground: 40 20% 90%;
     --card: 215 30% 15%;
-    --card-foreground: 210 40% 95%;
+    --card-foreground: 40 20% 90%;
     --popover: 215 30% 15%;
-    --popover-foreground: 210 40% 95%;
-    --primary: 205 85% 60%; /* Icy Blue */
-    --primary-foreground: 215 30% 15%;
-    --secondary: 215 30% 25%; /* Dark Blue-Gray */
-    --secondary-foreground: 210 40% 95%;
+    --popover-foreground: 40 20% 90%;
+    --primary: 175 70% 55%; /* Teal */
+    --primary-foreground: 175 20% 10%;
+    --secondary: 215 30% 25%;
+    --secondary-foreground: 40 20% 90%;
     --muted: 215 30% 20%;
     --muted-foreground: 215 20% 70%;
-    --accent: 195 80% 55%; /* Lighter Icy Blue */
-    --accent-foreground: 210 40% 98%;
+    --accent: 340 80% 65%; /* Pink */
+    --accent-foreground: 340 20% 95%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 215 30% 25%;
     --input: 215 30% 25%;
-    --ring: 205 85% 60%; /* Icy Blue */
-    --chart-1: 205 85% 60%;
-    --chart-2: 205 65% 70%;
-    --chart-3: 205 45% 80%;
-    --chart-4: 210 35% 85%;
-    --chart-5: 215 25% 90%;
+    --ring: 175 70% 55%; /* Teal */
+    --chart-1: 175 70% 55%;
+    --chart-2: 340 80% 65%;
+    --chart-3: 175 50% 70%;
+    --chart-4: 340 60% 75%;
+    --chart-5: 175 30% 85%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
