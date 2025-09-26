@@ -8,30 +8,30 @@ body {
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 215 25% 25%;
-    --card: 210 20% 98%;
-    --card-foreground: 215 25% 25%;
-    --popover: 210 20% 98%;
-    --popover-foreground: 215 25% 25%;
-    --primary: 217 91% 60%; /* Classic Blue */
-    --primary-foreground: 210 20% 98%;
+    --background: 240 10% 98%;
+    --foreground: 240 5% 25%;
+    --card: 240 10% 98%;
+    --card-foreground: 240 5% 25%;
+    --popover: 240 10% 98%;
+    --popover-foreground: 240 5% 25%;
+    --primary: 250 60% 65%; /* Pastel Purple */
+    --primary-foreground: 250 20% 98%;
     --secondary: 45 90% 94%; /* Light Golden */
     --secondary-foreground: 45 25% 35%;
-    --muted: 210 30% 94%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 175 70% 45%; /* Turquoise */
-    --accent-foreground: 175 25% 15%;
+    --muted: 240 10% 94%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 45 80% 60%; /* Golden */
+    --accent-foreground: 45 25% 15%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 217 91% 60%; /* Classic Blue */
-    --chart-1: 217 91% 60%; /* Classic Blue */
-    --chart-2: 175 70% 45%; /* Turquoise */
-    --chart-3: 45 80% 60%;  /* Golden */
-    --chart-4: 175 40% 80%;
-    --chart-5: 217 50% 80%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 90%;
+    --input: 240 10% 90%;
+    --ring: 250 60% 65%; /* Pastel Purple */
+    --chart-1: 250 60% 65%; /* Pastel Purple */
+    --chart-2: 45 80% 60%;  /* Golden */
+    --chart-3: 250 40% 75%;
+    --chart-4: 45 70% 70%;
+    --chart-5: 250 30% 85%;
     --radius: 0.5rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -40,33 +40,33 @@ body {
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 250 60% 65%;
   }
   .dark {
-    --background: 215 30% 15%;
-    --foreground: 210 20% 95%;
-    --card: 215 30% 15%;
-    --card-foreground: 210 20% 95%;
-    --popover: 215 30% 15%;
-    --popover-foreground: 210 20% 95%;
-    --primary: 217 91% 65%; /* Classic Blue */
-    --primary-foreground: 210 20% 10%;
+    --background: 240 5% 15%;
+    --foreground: 240 5% 95%;
+    --card: 240 5% 15%;
+    --card-foreground: 240 5% 95%;
+    --popover: 240 5% 15%;
+    --popover-foreground: 240 5% 95%;
+    --primary: 250 60% 70%; /* Pastel Purple */
+    --primary-foreground: 250 20% 10%;
     --secondary: 45 30% 25%; /* Dark Golden */
     --secondary-foreground: 45 20% 95%;
-    --muted: 215 30% 20%;
-    --muted-foreground: 215 20% 70%;
-    --accent: 175 70% 55%; /* Turquoise */
-    --accent-foreground: 175 20% 98%;
+    --muted: 240 5% 20%;
+    --muted-foreground: 240 5% 70%;
+    --accent: 45 80% 65%; /* Golden */
+    --accent-foreground: 45 20% 98%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 215 30% 25%;
-    --input: 215 30% 25%;
-    --ring: 217 91% 65%; /* Classic Blue */
-    --chart-1: 217 91% 65%; /* Classic Blue */
-    --chart-2: 175 70% 55%; /* Turquoise */
-    --chart-3: 45 80% 60%;  /* Golden */
-    --chart-4: 175 40% 80%;
-    --chart-5: 217 50% 80%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 25%;
+    --input: 240 5% 25%;
+    --ring: 250 60% 70%; /* Pastel Purple */
+    --chart-1: 250 60% 70%; /* Pastel Purple */
+    --chart-2: 45 80% 65%;  /* Golden */
+    --chart-3: 250 40% 75%;
+    --chart-4: 45 70% 70%;
+    --chart-5: 250 30% 85%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -74,7 +74,7 @@ body {
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 250 60% 70%;
   }
 }
 
