@@ -7,6 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { Briefcase, Wand2, Users } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const features = [
     {
@@ -32,7 +33,8 @@ export default function LandingPage() {
       {/* Header */}
       <header className="container mx-auto flex items-center justify-between p-4">
         <Logo />
-        <nav className="flex items-center gap-4">
+        <nav className="flex items-center gap-2">
+          <ThemeToggle />
           <Button variant="ghost" asChild>
             <Link href="/login">Sign In</Link>
           </Button>

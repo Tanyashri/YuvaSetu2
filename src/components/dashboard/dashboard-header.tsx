@@ -6,6 +6,7 @@ import { type User } from '@/lib/types';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
+import { ThemeToggle } from '../theme-toggle';
 
 interface DashboardHeaderProps {
   user: User;
@@ -44,7 +45,8 @@ export default function DashboardHeader({ user }: DashboardHeaderProps) {
           </nav>
         </SheetContent>
       </Sheet>
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-2">
+        <ThemeToggle />
         <UserNav user={user} />
       </div>
     </header>
