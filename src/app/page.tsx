@@ -51,8 +51,14 @@ export default function LandingPage() {
       <section className="relative flex-1 flex flex-col items-center justify-center text-center container mx-auto py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 -z-10 h-full w-full">
             <div className="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-primary/20 blur-3xl animate-blob"></div>
-            <div className="absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-accent/20 blur-3xl animate-blob animation-delay-2000"></div>
-             <div className="absolute -bottom-40 -left-20 h-72 w-72 rounded-full bg-secondary/20 blur-3xl animate-blob animation-delay-4000"></div>
+            <div
+              className="absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-accent/20 blur-3xl animate-blob"
+              style={{ animationDelay: '2s' }}
+            ></div>
+             <div
+              className="absolute -bottom-40 -left-20 h-72 w-72 rounded-full bg-secondary/20 blur-3xl animate-blob"
+              style={{ animationDelay: '4s' }}
+            ></div>
         </div>
         <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
           Connect, Grow, and Succeed with YuvaSetu
