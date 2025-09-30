@@ -20,9 +20,9 @@ export default {
             'a': {
               color: theme('colors.primary.DEFAULT'),
               textDecoration: 'underline',
-              transition: 'font-size 0.2s ease-in-out',
+              transition: 'color 0.2s ease-in-out',
               '&:hover': {
-                fontSize: '1.05em',
+                color: theme('colors.accent.DEFAULT'),
               },
             },
           },
