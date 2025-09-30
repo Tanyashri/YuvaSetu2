@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, useTransition, useActionState } from 'react';
+import { useState, useRef, useEffect, useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,36 +23,33 @@ import ReactMarkdown from 'react-markdown';
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const { user } = useAuth();
-
-  const initialState = { message: null, errors: null, response: null };
-  const [state, formAction, isPending] = useActionState(chatAction, initialState);
-
   const [conversation, setConversation] = useState<MessageData[]>([]);
+  
   const formRef = useRef<HTMLFormElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
+  const [state, formAction, isPending] = useActionState(chatAction, { response: null });
+
   useEffect(() => {
-    if (state?.response) {
+    if (state.response) {
       setConversation(prev => [
         ...prev,
         { role: 'model', content: [{ text: state.response }] },
       ]);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.response, state.message]);
-  
-  const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      const formData = new FormData(event.currentTarget);
-      const userMessage = formData.get('message') as string;
-      if (!userMessage.trim()) return;
+  }, [state.response]);
 
-      setConversation(prev => [
-          ...prev,
-          { role: 'user', content: [{ text: userMessage }] },
-      ]);
-      formAction(formData);
-      formRef.current?.reset();
+  const handleFormAction = (formData: FormData) => {
+    const userMessage = formData.get('message') as string;
+    if (!userMessage.trim()) return;
+
+    setConversation(prev => [
+      ...prev,
+      { role: 'user', content: [{ text: userMessage }] },
+    ]);
+    
+    formAction(formData);
+    formRef.current?.reset();
   };
 
   useEffect(() => {
@@ -156,7 +153,7 @@ export default function Chatbot() {
             </ScrollArea>
           </CardContent>
           <CardFooter>
-            <form ref={formRef} onSubmit={handleFormSubmit} className="flex w-full items-center gap-2">
+            <form ref={formRef} action={handleFormAction} className="flex w-full items-center gap-2">
               <Input
                 name="message"
                 placeholder="Ask a question..."

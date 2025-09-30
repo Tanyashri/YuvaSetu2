@@ -123,7 +123,7 @@ const chatSchema = z.object({
   history: z.string().optional(),
 });
 
-export async function chatAction(prevState: any, formData: FormData) {
+export async function chatAction(prevState: { response: string | null }, formData: FormData) {
   const validatedFields = chatSchema.safeParse({
     message: formData.get('message'),
     history: formData.get('history'),
@@ -131,9 +131,7 @@ export async function chatAction(prevState: any, formData: FormData) {
 
   if (!validatedFields.success) {
     return {
-      message: 'Invalid input.',
-      errors: validatedFields.error.flatten().fieldErrors,
-      response: null,
+      response: 'Invalid input.',
     };
   }
 
@@ -147,15 +145,11 @@ export async function chatAction(prevState: any, formData: FormData) {
       history,
     });
     return {
-      message: 'Success',
-      errors: null,
       response,
     };
   } catch (error) {
     console.error(error);
     return {
-      message: 'An error occurred.',
-      errors: null,
       response: 'Sorry, I am having trouble thinking right now.',
     };
   }
