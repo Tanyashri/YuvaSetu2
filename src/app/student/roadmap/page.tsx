@@ -115,7 +115,7 @@ export default function RoadmapGeneratorPage() {
         <CardContent>
           {state.roadmap ? (
             <div className="prose prose-sm max-w-none dark:prose-invert">
-              <ReactMarkdown>{state.roadmap}</ReactMarkdown>
+              <ReactMarkdown>{state.roadmap.roadmap}</ReactMarkdown>
             </div>
           ) : (
             <div className="flex h-64 flex-col items-center justify-center rounded-lg border-2 border-dashed">

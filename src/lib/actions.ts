@@ -36,7 +36,7 @@ export async function generateRoadmapAction(prevState: any, formData: FormData) 
     return {
       message: 'Success',
       errors: null,
-      roadmap: result.roadmap,
+      roadmap: result,
     };
   } catch (error) {
     return {
