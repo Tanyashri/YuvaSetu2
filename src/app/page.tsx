@@ -6,6 +6,25 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { Briefcase, Wand2, Users } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+
+const features = [
+    {
+      icon: <Briefcase className="h-8 w-8" />,
+      title: 'AI Job Matching',
+      description: 'Our intelligent engine connects you with the perfect opportunities based on your unique skill set.',
+    },
+    {
+      icon: <Wand2 className="h-8 w-8" />,
+      title: 'Personalized Roadmaps',
+      description: 'Generate custom learning paths to acquire the skills needed for your dream job.',
+    },
+    {
+      icon: <Users className="h-8 w-8" />,
+      title: 'Direct Employer Access',
+      description: 'Showcase your profile to top companies and get shortlisted for exclusive roles.',
+    },
+];
 
 export default function LandingPage() {
   return (
@@ -50,28 +69,23 @@ export default function LandingPage() {
             <h2 className="font-headline text-3xl font-bold">Why YuvaSetu?</h2>
             <p className="mt-2 text-muted-foreground">The ultimate platform for career acceleration.</p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            <div className="flex flex-col items-center text-center">
-              <div className="rounded-full bg-primary/20 p-4 text-primary">
-                <Briefcase className="h-8 w-8" />
-              </div>
-              <h3 className="mt-4 font-headline text-xl font-semibold">AI Job Matching</h3>
-              <p className="mt-2 text-muted-foreground">Our intelligent engine connects you with the perfect opportunities based on your unique skill set.</p>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="rounded-full bg-primary/20 p-4 text-primary">
-                <Wand2 className="h-8 w-8" />
-              </div>
-              <h3 className="mt-4 font-headline text-xl font-semibold">Personalized Roadmaps</h3>
-              <p className="mt-2 text-muted-foreground">Generate custom learning paths to acquire the skills needed for your dream job.</p>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="rounded-full bg-primary/20 p-4 text-primary">
-                <Users className="h-8 w-8" />
-              </div>
-              <h3 className="mt-4 font-headline text-xl font-semibold">Direct Employer Access</h3>
-              <p className="mt-2 text-muted-foreground">Showcase your profile to top companies and get shortlisted for exclusive roles.</p>
-            </div>
+          <div className="mt-12 grid gap-8 md:grid-cols-3 [perspective:1000px]">
+             {features.map((feature, index) => (
+                <div key={index} className="flashcard-container h-52">
+                    <Card className="flashcard w-full h-full">
+                        <div className="flashcard-front flex flex-col items-center justify-center text-center p-6 bg-card rounded-lg">
+                            <div className="rounded-full bg-primary/20 p-4 text-primary">
+                                {feature.icon}
+                            </div>
+                            <h3 className="mt-4 font-headline text-xl font-semibold">{feature.title}</h3>
+                        </div>
+                        <div className="flashcard-back flex flex-col items-center justify-center text-center p-6 bg-accent text-accent-foreground rounded-lg">
+                            <h3 className="font-headline text-xl font-semibold">{feature.title}</h3>
+                             <p className="mt-2 text-sm">{feature.description}</p>
+                        </div>
+                    </Card>
+                </div>
+            ))}
           </div>
         </div>
       </section>
