@@ -14,20 +14,6 @@ export default {
         headline: ['var(--font-space-grotesk)', 'sans-serif'],
         code: ['monospace'],
       },
-      typography: ({ theme }) => ({
-        DEFAULT: {
-          css: {
-            'a': {
-              color: theme('colors.primary.DEFAULT'),
-              textDecoration: 'underline',
-              transition: 'color 0.2s ease-in-out',
-              '&:hover': {
-                color: theme('colors.accent.DEFAULT'),
-              },
-            },
-          },
-        },
-      }),
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

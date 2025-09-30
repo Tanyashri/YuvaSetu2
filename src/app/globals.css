@@ -85,6 +85,9 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+  .prose a {
+    @apply text-primary underline transition-colors hover:text-accent;
+  }
 }
 
 @layer components {
