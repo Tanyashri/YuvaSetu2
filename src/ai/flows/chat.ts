@@ -10,30 +10,14 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {MessageData, Part} from 'genkit';
-
-function toPart(message: string | Part | (string | Part)[]): Part {
-  if (typeof message === 'string') {
-    return {text: message};
-  }
-  if (!Array.isArray(message)) {
-    return message;
-  }
-  const parts: Part[] = message.map(p => {
-    if (typeof p === 'string') {
-      return {text: p};
-    }
-    return p;
-  });
-  return parts.length === 1 ? parts[0] : {text: parts.map(p => p.text).join('')};
-}
+import {MessageData} from 'genkit';
 
 const ChatInputSchema = z.object({
   history: z
     .array(
       z.object({
         role: z.enum(['user', 'model']),
-        parts: z.array(z.any()),
+        content: z.array(z.object({ text: z.string() })),
       })
     )
     .optional(),
@@ -59,10 +43,7 @@ const chatFlow = ai.defineFlow(
     outputSchema: ChatOutputSchema,
   },
   async input => {
-    const history: MessageData[] = (input.history || []).map(message => ({
-      role: message.role,
-      content: message.parts.map(part => toPart(part.text!)),
-    }));
+    const history: MessageData[] = input.history || [];
 
     const {output} = await ai.generate({
       model: 'googleai/gemini-2.5-flash',
