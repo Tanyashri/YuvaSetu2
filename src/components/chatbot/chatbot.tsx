@@ -43,16 +43,17 @@ export default function Chatbot() {
     const userMessage = formData.get('message') as string;
     if (!userMessage.trim()) return;
 
-    const newConversation = [
-      ...conversation,
-      { role: 'user' as const, content: [{ text: userMessage }] },
-    ];
-    setConversation(newConversation);
+    // Immediately update the conversation with the user's message
+    setConversation(prev => [
+      ...prev,
+      { role: 'user', content: [{ text: userMessage }] },
+    ]);
     
-    // Create new FormData to pass updated history
+    // Pass the current state to the action
     const newFormData = new FormData();
     newFormData.append('message', userMessage);
-    newFormData.append('history', JSON.stringify(conversation)); // pass current conversation
+    // Pass the conversation *before* the new user message
+    newFormData.append('history', JSON.stringify(conversation)); 
 
     formAction(newFormData);
     formRef.current?.reset();

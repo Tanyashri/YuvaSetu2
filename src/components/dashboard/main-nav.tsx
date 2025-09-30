@@ -25,6 +25,7 @@ export function MainNav({ role, isMobile = false }: MainNavProps) {
         return [
           { href: '/employer', label: 'Dashboard' },
           { href: '/employer/post-job', label: 'Post Internship' },
+          { href: '/employer/profile', label: 'Profile' },
         ];
       case 'admin':
         return [{ href: '/admin', label: 'Dashboard' }];

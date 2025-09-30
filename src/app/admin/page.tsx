@@ -59,6 +59,7 @@ export default function AdminDashboardPage() {
 
     const initialState = { message: null, errors: null, adjustedRuleset: null };
     const [state, dispatch] = useActionState(adjustRulesetAction, initialState);
+    const { pending } = useFormStatus();
     
     useEffect(() => {
         if (state.adjustedRuleset) {
@@ -143,7 +144,7 @@ export default function AdminDashboardPage() {
             <CardContent className="space-y-4">
                <div>
                   <Label>Current Ruleset</Label>
-                   <p className="mt-1 rounded-md bg-muted/50 p-3 font-mono text-xs text-muted-foreground">
+                   <p className={cn("mt-1 rounded-md bg-muted/50 p-3 font-mono text-xs text-muted-foreground transition-all", pending && 'animate-pulse opacity-50')}>
                     {currentRuleset}
                    </p>
                </div>

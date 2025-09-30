@@ -10,14 +10,14 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {MessageData} from 'genkit';
+import {Content, MessageData, Part, roleToModelRole} from 'genkit';
 
 const ChatInputSchema = z.object({
   history: z
     .array(
       z.object({
         role: z.enum(['user', 'model']),
-        content: z.array(z.object({ text: z.string() })),
+        content: z.array(z.object({text: z.string()})),
       })
     )
     .optional(),
@@ -36,6 +36,8 @@ export async function chat(input: ChatInput): Promise<ChatOutput> {
   return chatFlow(input);
 }
 
+const toPart = (message: string): Part => ({text: message});
+
 const chatFlow = ai.defineFlow(
   {
     name: 'chatFlow',
@@ -44,11 +46,18 @@ const chatFlow = ai.defineFlow(
   },
   async input => {
     const history: MessageData[] = input.history || [];
+    
+    // Add the new user message to the history
+    const userMessage: MessageData = {
+        role: 'user',
+        content: [{text: input.message}]
+    };
+    const fullHistory = [...history, userMessage];
 
     const {output} = await ai.generate({
       model: 'googleai/gemini-2.5-flash',
-      history,
-      prompt: input.message,
+      history: fullHistory,
+      prompt: '', // Prompt is now part of the history
       system: systemPrompt,
     });
 
