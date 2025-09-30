@@ -71,6 +71,6 @@ const chatFlow = ai.defineFlow(
       system: systemPrompt,
     });
 
-    return output?.text() ?? 'Sorry, I am having trouble thinking right now.';
+    return output?.text ?? 'Sorry, I am having trouble thinking right now.';
   }
 );
