@@ -37,18 +37,24 @@ export default function Chatbot() {
         { role: 'model', content: [{ text: state.response }] },
       ]);
     }
-  }, [state.response]);
+  }, [state]);
 
   const handleFormAction = (formData: FormData) => {
     const userMessage = formData.get('message') as string;
     if (!userMessage.trim()) return;
 
-    setConversation(prev => [
-      ...prev,
-      { role: 'user', content: [{ text: userMessage }] },
-    ]);
+    const newConversation = [
+      ...conversation,
+      { role: 'user' as const, content: [{ text: userMessage }] },
+    ];
+    setConversation(newConversation);
     
-    formAction(formData);
+    // Create new FormData to pass updated history
+    const newFormData = new FormData();
+    newFormData.append('message', userMessage);
+    newFormData.append('history', JSON.stringify(conversation)); // pass current conversation
+
+    formAction(newFormData);
     formRef.current?.reset();
   };
 
@@ -160,7 +166,6 @@ export default function Chatbot() {
                 autoComplete="off"
                 disabled={isPending}
               />
-               <input type="hidden" name="history" value={JSON.stringify(conversation)} />
               <Button type="submit" size="icon" disabled={isPending}>
                 <Send className="h-5 w-5" />
               </Button>

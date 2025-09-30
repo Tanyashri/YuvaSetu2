@@ -134,14 +134,15 @@ export async function chatAction(prevState: { response: string | null }, formDat
       response: 'Invalid input.',
     };
   }
+  const { message, history: historyStr } = validatedFields.data;
 
-  const history: MessageData[] = validatedFields.data.history
-    ? JSON.parse(validatedFields.data.history)
+  const history: MessageData[] = historyStr
+    ? JSON.parse(historyStr)
     : [];
 
   try {
     const response = await chat({
-      message: validatedFields.data.message,
+      message: message,
       history,
     });
     return {
