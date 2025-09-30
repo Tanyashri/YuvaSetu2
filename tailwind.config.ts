@@ -1,5 +1,4 @@
 import type {Config} from 'tailwindcss';
-const plugin = require('tailwindcss/plugin')
 
 export default {
   darkMode: ['class'],
@@ -29,11 +28,6 @@ export default {
           },
         },
       }),
-      textShadow: {
-        sm: '0 1px 2px var(--tw-shadow-color)',
-        DEFAULT: '0 2px 4px var(--tw-shadow-color)',
-        lg: '0 8px 16px var(--tw-shadow-color)',
-      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
@@ -108,30 +102,15 @@ export default {
             height: '0',
           },
         },
-        'blur-in': {
-          '0%': { 'text-shadow': '0 0 12px hsl(var(--primary))', opacity: '0.8' },
-          '100%': { 'text-shadow': '0 0 5px hsl(var(--primary))', opacity: '1' },
-        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'blur-in': 'blur-in 1.2s ease-out forwards',
       },
     },
   },
   plugins: [
     require('tailwindcss-animate'), 
     require('@tailwindcss/typography'),
-    plugin(function({ matchUtilities, theme }) {
-      matchUtilities(
-        {
-          'text-shadow': (value) => ({
-            textShadow: value,
-          }),
-        },
-        { values: theme('textShadow') }
-      )
-    }),
   ],
 } satisfies Config;
