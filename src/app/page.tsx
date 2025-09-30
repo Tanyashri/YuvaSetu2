@@ -50,7 +50,7 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="flex-1 flex flex-col items-center justify-center text-center container mx-auto py-16 md:py-24">
         <h1 className={cn(
-            "font-headline text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl",
+            "font-headline text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl animate-blur-in",
             "[text-shadow:0_0_5px_hsl(var(--primary))]"
             )}>
           Connect, Grow, and Succeed with YuvaSetu
