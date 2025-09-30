@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { Briefcase, Wand2, Users } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { cn } from '@/lib/utils';
 
 const features = [
     {
@@ -48,7 +49,10 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="flex-1 flex flex-col items-center justify-center text-center container mx-auto py-16 md:py-24">
-        <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+        <h1 className={cn(
+            "font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl",
+            "text-primary [text-shadow:0_0_10px_hsl(var(--primary))]"
+            )}>
           Connect, Grow, and Succeed with YuvaSetu
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
