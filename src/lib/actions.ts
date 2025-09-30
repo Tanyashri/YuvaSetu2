@@ -6,6 +6,8 @@ import {
 import {
   adjustAIRulesetBasedOnAdminFeedback,
 } from '@/ai/flows/adjust-ai-ruleset-based-on-admin-feedback';
+import { chat } from '@/ai/flows/chat';
+import { MessageData } from 'genkit';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -113,4 +115,48 @@ export async function postJobAction(prevState: any, formData: FormData) {
     revalidatePath('/employer');
     revalidatePath('/student');
     redirect('/employer');
+}
+
+
+const chatSchema = z.object({
+  message: z.string().min(1, 'Message cannot be empty.'),
+  history: z.string().optional(),
+});
+
+export async function chatAction(prevState: any, formData: FormData) {
+  const validatedFields = chatSchema.safeParse({
+    message: formData.get('message'),
+    history: formData.get('history'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Invalid input.',
+      errors: validatedFields.error.flatten().fieldErrors,
+      response: null,
+    };
+  }
+
+  const history: MessageData[] = validatedFields.data.history
+    ? JSON.parse(validatedFields.data.history)
+    : [];
+
+  try {
+    const response = await chat({
+      message: validatedFields.data.message,
+      history,
+    });
+    return {
+      message: 'Success',
+      errors: null,
+      response,
+    };
+  } catch (error) {
+    console.error(error);
+    return {
+      message: 'An error occurred.',
+      errors: null,
+      response: 'Sorry, I am having trouble thinking right now.',
+    };
+  }
 }

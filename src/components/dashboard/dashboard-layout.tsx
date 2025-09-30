@@ -5,6 +5,8 @@ import type { Role } from '@/lib/types';
 import { useRequireAuth } from '@/context/auth-provider';
 import DashboardHeader from './dashboard-header';
 import { Skeleton } from '@/components/ui/skeleton';
+import Chatbot from '@/components/chatbot/chatbot';
+
 
 interface DashboardLayoutProps {
   requiredRole: Role;
@@ -40,6 +42,7 @@ export default function DashboardLayout({
       <main className="flex-1 bg-background/80 p-4 sm:p-6 md:p-10">
         {children}
       </main>
+      <Chatbot />
     </div>
   );
 }
